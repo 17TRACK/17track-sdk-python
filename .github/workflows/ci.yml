@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "api/**"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade pip build
+      - run: python -m compileall api17track
+      - name: Verify public imports
+        run: python -c "from api17track import Client, AsyncClient, verify_webhook_signature; print('Import OK')"
+      - run: python -m build

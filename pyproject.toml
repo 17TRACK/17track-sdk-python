@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "17track"
+version = "2.0.0"
+description = "Official 17TRACK Tracking API v2.0 SDK supporting 3,645+ global carriers."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "17TRACK", email = "develop@17track.net" }]
+keywords = ["17track", "tracking", "logistics", "shipment", "air-cargo", "awb", "sdk"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://www.17track.net"
+Documentation = "https://api.17track.net/en/doc"
+Repository = "https://github.com/17TRACK/17track-sdk-python"
+Issues = "https://github.com/17TRACK/17track-sdk-python/issues"
+
+[tool.setuptools.packages.find]
+include = ["api17track"]
